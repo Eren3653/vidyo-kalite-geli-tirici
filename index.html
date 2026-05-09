@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NeuroScale - Yapay zeka destekli profesyonel video kalite geliştirici. 8K çözünürlük, 60 FPS, yüz restorasyonu.">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none';">
+    <title>NeuroScale | Devrimsel Video Geliştirici</title>
+    <link rel="icon" href="icon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="icon.ico" type="image/x-icon">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700;800&display=swap');
+
+        :root {
+            --bg-color: #030014;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary: #8b5cf6;
+            --secondary: #06b6d4;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-display: 'Space Grotesk', -apple-system, 'Segoe UI', sans-serif;
+            --font-body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -2;
+            -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+        }
+
+        .aurora {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.15), transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.15), transparent 30%);
+            z-index: -1;
+            animation: aurora-move 20s linear infinite alternate;
+        }
+
+        @keyframes aurora-move {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            100% {
+                transform: rotate(10deg) scale(1.1);
+            }
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            background: rgba(3, 0, 20, 0.5);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-cta {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.6rem 1.2rem;
+            border-radius: 100px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #c4b5fd;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+            animation: pulse 2s infinite;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.5;
+            }
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            max-width: 1000px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #a88bfa, #22d3ee, #a88bfa);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .download-btn {
+            position: relative;
+            background: #fff;
+            color: #000;
+            padding: 1.2rem 2.5rem;
+            border-radius: 100px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-body);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.2);
+        }
+
+        .download-btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .download-info {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .dashboard-preview {
+            margin-top: 4rem;
+            width: 100%;
+            max-width: 1000px;
+            height: 400px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .dashboard-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(6, 182, 212, 0.1));
+        }
+
+        .dashboard-titlebar {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dashboard-body {
+            display: flex;
+            height: calc(100% - 53px);
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-weight: 500;
+            gap: 10px;
+        }
+
+        /* FEATURES */
+        .features-section {
+            padding: 8rem 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .bento-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3rem;
+            position: relative;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .bento-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.06), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .bento-card:hover::before {
+            opacity: 1;
+        }
+
+        .bento-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2rem;
+            color: var(--secondary);
+        }
+
+        .icon-box.purple {
+            color: var(--primary);
+        }
+
+        .bento-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .bento-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spin {
+            animation: spin 1s linear infinite;
+        }
+
+        @media (max-width: 768px) {
+
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+
+            h1 {
+                font-size: 2.4rem;
+                letter-spacing: -1px;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-preview {
+                height: 250px;
+            }
+
+            .features-section {
+                padding: 4rem 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="aurora"></div>
+
+    <nav>
+        <div class="logo">
+            <img src="logo.png" alt="NeuroScale Logo" style="width: 32px; height: 32px; border-radius: 6px;">
+            NEUROSCALE
+        </div>
+        <div class="nav-links">
+            <a href="#ozellikler">Özellikler</a>
+            <a href="#teknoloji">Teknoloji</a>
+            <a href="#sss">SSS</a>
+        </div>
+        <a href="#indir" class="nav-cta">Uygulamayı İndir</a>
+    </nav>
+
+    <section class="hero">
+        <div class="badge">
+            <span class="badge-dot"></span>
+            V2.5.0 YAYINDA — YENİ NESİL MOTOR
+        </div>
+
+        <h1>Gerçekliği Yeniden İnşa Edin.<br><span class="gradient-text">8K Sinematik Netlik.</span></h1>
+
+        <p class="subtitle">NeuroScale, yapay zeka destekli GFPGAN ve Turbo C++ motoruyla eski, bulanık veya düşük
+            çözünürlüklü videolarınızı stüdyo kalitesine yükseltir.</p>
+
+        <div class="btn-group" id="indir">
+            <a href="dist/NeuroScale.exe" download="NeuroScale.exe" class="download-btn" id="downloadBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span id="btnText">Windows İçin Ücretsiz İndir</span>
+            </a>
+            <div class="download-info">Gerekli Sistem: Windows 10/11 (64-bit) &bull; Sürüm 2.5.0</div>
+        </div>
+
+        <div class="dashboard-preview" id="dashboard">
+            <div class="dashboard-titlebar">
+                <div class="dot" style="background:#ef4444;"></div>
+                <div class="dot" style="background:#eab308;"></div>
+                <div class="dot" style="background:#22c55e;"></div>
+            </div>
+            <div class="dashboard-body">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Arayüz Önizlemesi Hazırlanıyor...
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section" id="ozellikler">
+        <h2 class="section-title">Neden NeuroScale?</h2>
+        <div class="bento-grid">
+            <div class="bento-card">
+                <div class="icon-box purple">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                </div>
+                <h3 class="bento-title">Donanım Hızlandırma</h3>
+                <p class="bento-desc">NVIDIA Tensor çekirdekleri ve AMD AI motorları ile tam uyumlu çalışarak video
+                    işleme sürelerini %400'e kadar kısaltır. Ekran kartınızın tam potansiyelini kullanın.</p>
+            </div>
+            <div class="bento-card">
+                <div class="icon-box">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12h4l3-9 5 18 3-9h5" />
+                    </svg>
+                </div>
+                <h3 class="bento-title">GFPGAN Yüz Restorasyonu</h3>
+                <p class="bento-desc">Kamera odağı kaçmış veya piksellenmiş yüzleri tanır. Göz bebeklerinden cilt
+                    dokusuna kadar her detayı gerçekçi bir şekilde yeniden oluşturarak yapaylıktan uzak sonuçlar verir.
+                </p>
+            </div>
+            <div class="bento-card">
+                <div class="icon-box purple">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                        <line x1="7" y1="2" x2="7" y2="22" />
+                        <line x1="17" y1="2" x2="17" y2="22" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                        <line x1="2" y1="7" x2="7" y2="7" />
+                        <line x1="2" y1="17" x2="7" y2="17" />
+                        <line x1="17" y1="17" x2="22" y2="17" />
+                        <line x1="17" y1="7" x2="22" y2="7" />
+                    </svg>
+                </div>
+                <h3 class="bento-title">Saniyede 60 Kare (FPS) Akıcılık</h3>
+                <p class="bento-desc">Eski 24 veya 30 FPS videolarınızı, AI frame-interpolation teknolojisi ile kayıpsız
+                    olarak 60 FPS'ye çıkarın. Hareket bulanıklığını ortadan kaldırın.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 NeuroScale Technologies. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Animasyonlar için Intersection Observer
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            var animated = document.querySelectorAll('.bento-card, #dashboard');
+            animated.forEach(function (el, i) {
+                el.style.transitionDelay = (i * 100) + 'ms';
+                observer.observe(el);
+            });
+
+            // Kart ışıma efekti
+            document.querySelectorAll('.bento-card').forEach(function (card) {
+                card.addEventListener('mousemove', function (e) {
+                    var rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+                    card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+                });
+            });
+
+            // İndirme Butonu — Gerçek dosya indirme + animasyon
+            var btn = document.getElementById('downloadBtn');
+            var btnText = document.getElementById('btnText');
+            if (btn && btnText) {
+                btn.addEventListener('click', function (e) {
+                    // İndirme başlatıldı görseli
+                    var originalText = btnText.textContent;
+                    btnText.textContent = 'İndirme Başlatıldı...';
+                    btn.style.opacity = '0.85';
+
+                    setTimeout(function () {
+                        btnText.textContent = '✓ İndiriliyor!';
+                        btn.style.background = '#f0fdf4';
+                        btn.style.color = '#10b981';
+
+                        setTimeout(function () {
+                            btnText.textContent = originalText;
+                            btn.style.background = '#fff';
+                            btn.style.color = '#000';
+                            btn.style.opacity = '1';
+                        }, 4000);
+                    }, 800);
+                });
+            }
+
+        });
+    </script>
+</body>
+
+</html>
